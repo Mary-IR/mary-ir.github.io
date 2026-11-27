@@ -29,3 +29,5 @@ pre{padding:1rem 1.2rem;overflow:auto;border:1px solid var(--line);border-radius
 .method{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.9rem 0;margin:0 0 1.9rem;color:var(--muted);font-size:.91rem}
 .reading .section-heading{margin:0 0 .6rem}section[id]{scroll-margin-top:1.5rem}
 @media(max-width:41rem){.article-overview{grid-template-columns:1fr;gap:.7rem}}
+
+.evidence{margin:1.3rem 0 1rem}.evidence img{display:block;max-width:100%;height:auto;border:1px solid var(--line)}.evidence figcaption,.table-note{color:var(--muted);font-size:.86rem;margin:.45rem 0 0}#frequently-asked-questions h3{font-size:1.06rem;line-height:1.4;margin:1.1rem 0 .25rem}
