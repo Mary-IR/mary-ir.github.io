@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mary’s practical guides to AI, technology, and the web.">
+<title>Mary’s Blog</title>
+<style>
+:root{color-scheme:light;background:#f8f6f0;color:#202621;font:18px/1.7 system-ui,sans-serif}
+body{max-width:43rem;padding:2rem 1.25rem;margin:auto}
+h1,h2,h3{line-height:1.2}
+h1,h2{font-family:Georgia,serif}
+h1{font-size:clamp(2.8rem,10vw,5rem);margin:.3em 0}
+h2{font-size:2rem}
+a{color:#205746;text-underline-offset:.18em}
+a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+article{border-top:1px solid #c7cec5;padding:1.3rem 0;margin:2.5rem 0;scroll-margin-top:1rem}
+code{background:#eceee7;padding:.1em .25em;overflow-wrap:anywhere}
+</style>
+<header><h1>Mary’s Blog</h1><p>Practical guides to AI, technology, and the web.</p></header>
+<main>
+<nav aria-label="Articles"><ul>
+<li><a href="#ai-citations">How to tell whether an AI citation supports the answer</a></li>
+<li><a href="#http-cache">Why your website can look unchanged after a deploy</a></li>
+<li><a href="#accessible-headings">Read your web page by its headings alone</a></li></ul></nav>
+<article id="ai-citations"><h2>How to tell whether an AI citation supports the answer</h2>
+<p>An AI assistant can give you a real link and still draw the wrong conclusion from it. Imagine asking whether a note-taking app exports to Markdown. The assistant says every plan includes export and cites the help center. The page confirms that Markdown export exists, but it never mentions which plans include it. You have a useful source and an unsupported claim in the same answer.</p>
+<h3>Check the claim at the level of detail you need</h3>
+<p>Underline the part of the answer that would change your decision. In this case, that is “every plan.” Open the citation and look for wording that supports that exact part. A sentence describing the export workflow establishes that the feature exists. A current plan comparison or a help page that names eligible plans would be better evidence about who can use it.</p>
+<p>Apply the same check to numbers and dates. If an assistant reports that a tool is “twice as fast,” look for the baseline and the workload. A benchmark for opening a small document tells you little about how the tool handles a large import. The narrower wording from the source may still be useful when you keep its conditions attached.</p>
+<h3>Ask for a passage you can verify</h3>
+<p>A better follow-up is “Which sentence establishes that all plans include Markdown export? Give me the page and section, and flag anything you had to infer.” Search for the quoted text in the original. If the page only describes how to export, record the result as “Markdown export is documented. Plan eligibility still needs checking.”</p>
+<p>Some assistants use retrieval-augmented generation, which supplies relevant documents as context before the model writes an answer. The quality of the retrieved material and the degree to which the answer stays grounded in that material are separate things to evaluate. An old plan table can be quoted accurately. A current plan table can be summarized incorrectly. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/retrieval-augmented-generation">Microsoft’s guide to retrieval-augmented generation</a></p>
+<p>For your next AI-assisted comparison, pick the two claims you are most likely to act on. Keep the source passage alongside each claim. If someone else opens the link later, they should be able to see how you reached the conclusion.</p>
+</article>
+<article id="http-cache"><h2>Why your website can look unchanged after a deploy</h2>
+<p>You publish a new stylesheet, then reload your site and see yesterday’s layout. Before changing the stylesheet again, check what the browser actually loaded. The HTML and the stylesheet are separate responses. Either one can be reused from a cache under different rules.</p>
+<h3>Start with the HTML, then follow the asset URL</h3>
+<p>Open the browser’s Network panel and reload the page. Select the document request and inspect its response. Find the stylesheet link there. If it still points to yesterday’s asset, investigate the HTML and the deployment first. If it points to the new asset, select that request and check whether the response contains the CSS you expected.</p>
+<p>Pay attention to the URL as well as the filename. On a project site hosted in a subdirectory, a link to <code>/assets/site.css</code> starts from the domain root. A relative link starts from the page’s location. A successful deployment can still leave a page requesting the wrong URL.</p>
+<h3>Let different URLs carry different versions</h3>
+<p>If you control the response headers, an HTML page that uses <code>Cache-Control: no-cache</code> can be stored and must be revalidated before reuse. When the server supplies an <code>ETag</code>, the browser can send that tag back on a later request. The server can return <code>304 Not Modified</code> when the cached version is still valid. A 304 can therefore be the expected result of a successful check. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching">MDN’s HTTP caching guide</a></p>
+<p>For CSS and JavaScript, a content hash in the filename lets the URL identify a specific version. A deployment can update the HTML from <code>site.a14d.css</code> to <code>site.b83e.css</code> and keep each version cacheable for a long time. Keep an old asset available while visitors may still have HTML that references it. When your host controls the headers, versioned asset paths still give the browser a new URL to request.</p>
+<p>As a diagnostic, try temporarily disabling the browser cache in DevTools and reloading. If the new layout appears, compare the cached and uncached requests. If both show the old layout, check the deployed HTML, the asset URL, and the response body before assuming the browser is at fault.</p>
+</article>
+<article id="accessible-headings"><h2>Read your web page by its headings alone</h2>
+<p>A reader lands on a long tutorial because they need to undo one mistake. They may skim the page visually or use a screen reader’s heading navigation. In either case, a section called “Restore the previous version” gives them somewhere to go. A section called “More information” makes them open the section to find out what it contains.</p>
+<h3>Make the outline describe the reader’s task</h3>
+<p>Consider a short guide to publishing a static website. After the page title, its main headings could be “Choose a publishing branch,” “Check the live deployment,” and “Restore the previous version.” If the deployment section has two distinct checks, “Find the deployment log” and “Open the public URL” can sit under it as subheadings.</p>
+<p>Mark up those levels with HTML heading elements. A top-level page title can use <code>h1</code>, the main sections <code>h2</code>, and their subsections <code>h3</code>. CSS can set the visual size independently. A bold paragraph may look like a heading to a sighted reader, but it lacks the heading semantics that assistive technology uses for navigation. <a href="https://www.w3.org/WAI/tutorials/page-structure/">W3C’s page structure tutorial</a></p>
+<h3>Try a five-minute editing pass</h3>
+<p>Copy the page’s headings into a plain-text list and indent each level. Read down the list while imagining three reasons someone would visit. Can they find the step they came for? Are two headings so similar that the reader has to guess between them? Does a heading describe material that actually sits under a different section?</p>
+<p>Then inspect the page itself with a browser accessibility tool or your screen reader’s heading list. Compare what the tool reports with the outline you intended. This second pass catches cases where the design looks correct but the markup skips a level or styles a paragraph to look like a heading.</p>
+<p>Start with a page people return to for troubleshooting. Rewrite vague headings around the tasks that bring readers back, and check that each appears at the right level. The outline should make sense even when the body text is out of sight.</p>
+</article></main>
+</html>
